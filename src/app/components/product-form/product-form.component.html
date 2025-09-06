@@ -1,0 +1,79 @@
+<div class="product-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+  </div>
+
+  <div *ngIf="loading" class="loading">{{ isEditMode ? 'Loading product...' : 'Saving product...' }}</div>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+    <div class="form-group">
+      <label for="name">Product Name *</label>
+      <input
+        type="text"
+        id="name"
+        formControlName="name"
+        class="form-control"
+        [class.error]="getFieldError('name')"
+        placeholder="Enter product name"
+      >
+      <div *ngIf="getFieldError('name')" class="field-error">{{ getFieldError('name') }}</div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        class="form-control"
+        [class.error]="getFieldError('description')"
+        placeholder="Enter product description"
+        rows="4"
+      ></textarea>
+      <div *ngIf="getFieldError('description')" class="field-error">{{ getFieldError('description') }}</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="price">Price *</label>
+        <input
+          type="number"
+          id="price"
+          formControlName="price"
+          class="form-control"
+          [class.error]="getFieldError('price')"
+          placeholder="0.00"
+          step="0.01"
+          min="0"
+        >
+        <div *ngIf="getFieldError('price')" class="field-error">{{ getFieldError('price') }}</div>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity *</label>
+        <input
+          type="number"
+          id="quantity"
+          formControlName="quantity"
+          class="form-control"
+          [class.error]="getFieldError('quantity')"
+          placeholder="0"
+          min="0"
+        >
+        <div *ngIf="getFieldError('quantity')" class="field-error">{{ getFieldError('quantity') }}</div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="cancel()" class="btn btn-secondary">Cancel</button>
+      <button 
+        type="submit" 
+        [disabled]="!productForm.valid || loading" 
+        class="btn btn-primary"
+      >
+        {{ isEditMode ? 'Update Product' : 'Create Product' }}
+      </button>
+    </div>
+  </form>
+</div>

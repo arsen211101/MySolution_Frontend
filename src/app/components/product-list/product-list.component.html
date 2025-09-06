@@ -1,0 +1,38 @@
+<div class="product-list-container">
+  <div class="header">
+    <h2>Products</h2>
+    <button routerLink="/products/new" class="btn btn-primary">Add New Product</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading products...</div>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="products-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <div class="product-header">
+        <h3>{{ product.name }}</h3>
+        <div class="product-actions">
+          <button [routerLink]="['/products/edit', product.id]" class="btn btn-secondary">Edit</button>
+          <button (click)="deleteProduct(product.id)" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+      
+      <div class="product-details">
+        <p class="description">{{ product.description }}</p>
+        <div class="product-info">
+          <span class="price">${{ product.price | number:'1.2-2' }}</span>
+          <span class="quantity">Qty: {{ product.quantity }}</span>
+        </div>
+        <div class="product-dates">
+          <small>Created: {{ product.createdAt | date:'short' }}</small>
+          <small>Updated: {{ product.updatedAt | date:'short' }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && products.length === 0" class="no-products">
+    <p>No products found. <a routerLink="/products/new">Create your first product</a></p>
+  </div>
+</div>
